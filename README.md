@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/ShadowLab_Colored_Logo.png" alt="ShadowLab" width="280">
+  <img src="assets/TechshieldVoicePro_Colored_Logo.png" alt="Techshield Voice Pro" width="280">
 </p>
 
-# ShadowLab
+# Techshield Voice Pro
 
-**Local AI Voiceover Studio.** Developed by Shahriar Munem.
+**Local AI Voiceover Studio.** Developed by Liakot Hosen.
 
 A lightweight Windows 11 desktop app that turns a pasted script into a voiceover and subtitles, entirely on your own computer. No paid API, no cloud inference, no subscription. Your scripts, reference voices and audio never leave your machine. Internet is only used to download the app packages and the model files.
 
@@ -12,11 +12,11 @@ Philosophy: **Download once. Generate locally. Export everything from one simple
 
 ---
 
-If ShadowLab saves you time, a star on the GitHub repository helps other people find it: https://github.com/shahriarmunem10/shadowlab
+If Techshield Voice Pro saves you time, a star on the GitHub repository helps other people find it: https://github.com/LiakotHosen/Techshield_Voice_Pro
 
 ## Quick start (বাংলা)
 
-1. ফোল্ডারটি যেকোনো জায়গায় Extract করুন (যেমন `D:\ShadowLab_App`)।
+1. ফোল্ডারটি যেকোনো জায়গায় Extract করুন (যেমন `D:\TechshieldVoicePro_App`)।
 2. `setup.bat` এ ডাবল-ক্লিক করুন। এটা একবারই করতে হবে। ইন্টারনেট লাগবে, কিছু সময় নেবে।
 3. `run.bat` এ ডাবল-ক্লিক করে অ্যাপ খুলুন।
 4. **Model Library** থেকে যে মডেল লাগবে তার **Download** চাপুন। ডাউনলোড, এনভায়রনমেন্ট ইনস্টল ও যাচাই একসাথে নিজে নিজে হবে। শেষে স্ট্যাটাস **Ready** হবে।
@@ -46,16 +46,16 @@ If ShadowLab saves you time, a star on the GitHub repository helps other people 
 
 Download the latest build from the **Releases** page of this repository:
 
-- `ShadowLab-Setup-<version>.exe` installs ShadowLab like normal Windows software (Start menu entry, optional desktop shortcut, uninstaller). No administrator rights are needed.
-- `ShadowLab-<version>-portable-win64.zip` is the same app without installing: extract it and run `ShadowLab.exe`.
+- `TechshieldVoicePro-Setup-<version>.exe` installs Techshield Voice Pro like normal Windows software (Start menu entry, optional desktop shortcut, uninstaller). No administrator rights are needed.
+- `TechshieldVoicePro-<version>-portable-win64.zip` is the same app without installing: extract it and run `TechshieldVoicePro.exe`.
 
-You do not need Python or `setup.bat` for the EXE. Models are still downloaded from the Model Library the first time you need them, and each model installs its own Python environment on first use (this needs an internet connection once). Your data stays in `D:\ShadowLab` (or the folder you choose in Settings), so updating or reinstalling the app never deletes your models, voices or outputs.
+You do not need Python or `setup.bat` for the EXE. Models are still downloaded from the Model Library the first time you need them, and each model installs its own Python environment on first use (this needs an internet connection once). Your data stays in `D:\TechshieldVoicePro` (or the folder you choose in Settings), so updating or reinstalling the app never deletes your models, voices or outputs.
 
 Windows SmartScreen may say "Windows protected your PC" because the app is not signed with a paid code-signing certificate. Press **More info**, then **Run anyway**.
 
 ### How the build works
 
-Every time a tag such as `v1.0.0` is pushed, the workflow in `.github/workflows/build-windows.yml` runs on a Windows server: it packages the app with PyInstaller (`ShadowLab.spec`), starts the packaged app in a self-test mode (`ShadowLab.exe --selftest`), builds the installer with Inno Setup (`installer/ShadowLab.iss`), and attaches both files to a GitHub Release. You can also run it by hand from the **Actions** tab (**Run workflow**) to get the files as a downloadable artifact without making a release.
+Every time a tag such as `v1.0.0` is pushed, the workflow in `.github/workflows/build-windows.yml` runs on a Windows server: it packages the app with PyInstaller (`TechshieldVoicePro.spec`), starts the packaged app in a self-test mode (`TechshieldVoicePro.exe --selftest`), builds the installer with Inno Setup (`installer/TechshieldVoicePro.iss`), and attaches both files to a GitHub Release. You can also run it by hand from the **Actions** tab (**Run workflow**) to get the files as a downloadable artifact without making a release.
 
 To make a release: change `VERSION` in `app/branding.py`, commit, then
 
@@ -66,11 +66,11 @@ git push origin v1.0.0
 
 The tag must match `VERSION`, otherwise the build stops with a clear message.
 
-To build on your own PC instead, run `setup.bat` once and then `build_exe.bat`. The result is in `dist\ShadowLab\ShadowLab.exe`.
+To build on your own PC instead, run `setup.bat` once and then `build_exe.bat`. The result is in `dist\TechshieldVoicePro\TechshieldVoicePro.exe`.
 
 ## CPU-only mode (GPU switched off)
 
-ShadowLab runs without a GPU. In **Settings > Device** choose **CPU only** and save, then download the models. In this mode the installer skips every GPU library (CUDA PyTorch, cuBLAS, cuDNN), so downloads are smaller, and every model runs on the processor.
+Techshield Voice Pro runs without a GPU. In **Settings > Device** choose **CPU only** and save, then download the models. In this mode the installer skips every GPU library (CUDA PyTorch, cuBLAS, cuDNN), so downloads are smaller, and every model runs on the processor.
 
 CPU mode is much slower than a GPU. Some practical advice: try a one-minute script first. The Bangla VITS model and Chatterbox are the most practical on a CPU, while Qwen3-TTS 1.7B is very slow there. For subtitles, choose **Script chunk timing** to skip speech recognition entirely, or accept that Whisper Large-v3 takes a long time on a CPU for a 20-25 minute voiceover.
 
@@ -93,12 +93,12 @@ To use the GPU again later, set Device back to **Auto**, then press **Repair / R
 ## Folder structure
 
 ```
-ShadowLab/
-  setup.bat            one-time setup for running from source (creates .venv, installs app packages)
-  build_exe.bat        builds dist\ShadowLab\ShadowLab.exe on your own PC
-  ShadowLab.spec       PyInstaller recipe for the Windows app
-  shadowlab.py         launcher used by the packaged app
-  installer/           Inno Setup script for ShadowLab-Setup.exe
+TechshieldVoicePro/
+  setup.bat                 one-time setup for running from source (creates .venv, installs app packages)
+  build_exe.bat             builds dist\TechshieldVoicePro\TechshieldVoicePro.exe on your own PC
+  TechshieldVoicePro.spec   PyInstaller recipe for the Windows app
+  techshield_voice_pro.py   launcher used by the packaged app
+  installer/                Inno Setup script for TechshieldVoicePro-Setup.exe
   .github/workflows/   automatic Windows build and release
   run.bat              start the app without a console window
   run_debug.bat        start the app with a console (for troubleshooting)
@@ -118,10 +118,10 @@ ShadowLab/
   tests/               automated tests (use fake models, no GPU needed)
 ```
 
-Your data lives outside the app folder, by default in `D:\ShadowLab\` (falls back to a `data` folder next to the app if there is no D: drive; an existing `D:\LocalVoiceStudio` folder from an early test build is kept and can be renamed in Settings):
+Your data lives outside the app folder, by default in `D:\TechshieldVoicePro\` (falls back to a `data` folder next to the app if there is no D: drive; an existing `D:\LocalVoiceStudio` folder from an early test build is kept and can be renamed in Settings):
 
 ```
-D:\ShadowLab\
+D:\TechshieldVoicePro\
   Models\<model-id>\   downloaded model files
   Envs\<model-id>\     that model's private Python environment
   Voices\<voice-id>\   reference voices (reference.wav + voice.json)

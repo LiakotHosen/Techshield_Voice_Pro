@@ -1,15 +1,14 @@
 @echo off
 setlocal enableextensions
 cd /d "%~dp0"
-title ShadowLab - Setup
+title Techshield Voice Pro - Setup
 echo.
-echo ===== ShadowLab : one-time setup =====
+echo ===== Techshield Voice Pro : one-time setup =====
 echo.
 where python >nul 2>nul
 if errorlevel 1 goto nopython
-set "DATA_ROOT=D:\ShadowLab"
-if not exist D:\ set "DATA_ROOT=%~dp0data"
-if exist "D:\LocalVoiceStudio" if not exist "D:\ShadowLab" set "DATA_ROOT=D:\LocalVoiceStudio"
+set "DATA_ROOT=%~dp0data"
+for /f "usebackq delims=" %%i in (`powershell -NoProfile -Command "if (Test-Path 'D:\') { $d = Get-PSDrive D; if ($d.Free -ge 5GB) { if ((Test-Path 'D:\LocalVoiceStudio') -and -not (Test-Path 'D:\TechshieldVoicePro')) { 'D:\LocalVoiceStudio' } else { 'D:\TechshieldVoicePro' } } }"`) do set "DATA_ROOT=%%i"
 set "UV_CACHE_DIR=%DATA_ROOT%\Cache\uv"
 set "UV_PYTHON_INSTALL_DIR=%DATA_ROOT%\Cache\python"
 set "UV_LINK_MODE=copy"
@@ -26,7 +25,7 @@ echo [3/3] Installing app packages...
 python -m uv pip install --python ".venv\Scripts\python.exe" -r requirements-app.txt
 if errorlevel 1 goto fail
 echo.
-echo Setup finished. Double-click run.bat to start ShadowLab.
+echo Setup finished. Double-click run.bat to start Techshield Voice Pro.
 echo Your data folder is: %DATA_ROOT%
 pause
 exit /b 0

@@ -131,7 +131,7 @@ class CompareDialog(QDialog):
         lay.addLayout(bottom)
         self.go.clicked.connect(self.run_both)
         close.clicked.connect(self.close)
-        self.tmp = Path(tempfile.mkdtemp(prefix="shadowlab_compare_"))
+        self.tmp = Path(tempfile.mkdtemp(prefix="techshield_voice_pro_compare_"))
         self.queue = []
 
     def run_both(self):

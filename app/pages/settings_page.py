@@ -137,7 +137,7 @@ class SettingsPage(QWidget):
         self.refresh_swatches()
         lay.addWidget(ca)
 
-        c1 = Card("Storage", "Where ShadowLab keeps its files", "folder")
+        c1 = Card("Storage", f"Where {branding.APP_NAME} keeps its files", "folder")
         self.root = PathRow(str(settings.root))
         self.models = PathRow(str(settings.models_dir))
         self.outputs = PathRow(str(settings.outputs_dir))
@@ -153,8 +153,8 @@ class SettingsPage(QWidget):
         lay.addWidget(c1)
         if legacy_root() is not None:
             cl = Card("Data folder name", "Your data is still in the old LocalVoiceStudio folder", "folder")
-            cl.body.addWidget(label("ShadowLab now uses a folder called ShadowLab. You can rename your existing folder in one step, your downloaded models are kept. If a model environment does not start afterwards, nothing is changed.", "dim", True))
-            self.btn_migrate = icon_button("folder", "Rename to ShadowLab", object_name="ghost")
+            cl.body.addWidget(label(f"{branding.APP_NAME} now uses a folder called TechshieldVoicePro. You can rename your existing folder in one step, your downloaded models are kept. If a model environment does not start afterwards, nothing is changed.", "dim", True))
+            self.btn_migrate = icon_button("folder", "Rename to TechshieldVoicePro", object_name="ghost")
             self.btn_migrate.clicked.connect(self.migrate)
             cl.body.addWidget(self.btn_migrate, 0, Qt.AlignmentFlag.AlignLeft)
             lay.addWidget(cl)
@@ -224,7 +224,7 @@ class SettingsPage(QWidget):
         lay.addWidget(c4)
 
         c5 = Card("About", f"{branding.APP_NAME} v{branding.VERSION}", "sparkle")
-        c5.body.addWidget(label(f"{branding.TAGLINE}\nDeveloped by Shahriar Munem\n{branding.REPO_URL}", "muted"))
+        c5.body.addWidget(label(f"{branding.TAGLINE}\nDeveloped by Liakot Hosen\n{branding.REPO_URL}", "muted"))
         arow = QHBoxLayout()
         self.btn_star = icon_button("star", "Star on GitHub", object_name="accent", color="onaccent")
         self.btn_repo = icon_button("github", "Open GitHub page", object_name="ghost")
@@ -265,12 +265,12 @@ class SettingsPage(QWidget):
             sw.set_selected(name == theme.theme_name())
 
     def migrate(self):
-        ok = QMessageBox.question(self, "Rename data folder", "Rename the old LocalVoiceStudio folder to ShadowLab now? Close any running work first.") == QMessageBox.StandardButton.Yes
+        ok = QMessageBox.question(self, "Rename data folder", "Rename the old LocalVoiceStudio folder to TechshieldVoicePro now? Close any running work first.") == QMessageBox.StandardButton.Yes
         if not ok:
             return
         done, msg = migrate_legacy(self.settings)
         if done:
-            toast(self.window(), msg + ". Please restart ShadowLab.", "good")
+            toast(self.window(), msg + f". Please restart {branding.APP_NAME}.", "good")
             self.btn_migrate.setEnabled(False)
         else:
             QMessageBox.warning(self, "Rename data folder", msg)

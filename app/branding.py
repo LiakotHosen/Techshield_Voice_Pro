@@ -1,10 +1,10 @@
 import time
 from pathlib import Path
 
-APP_NAME = "ShadowLab"
+APP_NAME = "Techshield Voice Pro"
 TAGLINE = "Local AI Voiceover Studio"
 VERSION = "1.0.0"
-REPO_URL = "https://github.com/shahriarmunem10/shadowlab"
+REPO_URL = "https://github.com/LiakotHosen/Techshield_Voice_Pro"
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ICON = ASSETS / "icon.png"
 EMBLEM = ASSETS / "emblem.png"

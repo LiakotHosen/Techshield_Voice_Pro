@@ -56,7 +56,7 @@ jobs:
           python tests/test_textnorm_align.py
 
       - name: Build the app with PyInstaller
-        run: pyinstaller ShadowLab.spec --noconfirm
+        run: pyinstaller TechshieldVoicePro.spec --noconfirm
 
       - name: Test the packaged app
         shell: pwsh
@@ -64,8 +64,8 @@ jobs:
           QT_QPA_PLATFORM: offscreen
           LVS_NO_AUDIO: "1"
         run: |
-          $p = Start-Process -FilePath "dist\ShadowLab\ShadowLab.exe" -ArgumentList "--selftest" -Wait -PassThru
-          $log = Join-Path $env:TEMP "shadowlab_selftest.log"
+          $p = Start-Process -FilePath "dist\TechshieldVoicePro\TechshieldVoicePro.exe" -ArgumentList "--selftest" -Wait -PassThru
+          $log = Join-Path $env:TEMP "techshield_voice_pro_selftest.log"
           if (Test-Path $log) { Get-Content $log }
           if ($p.ExitCode -ne 0) { throw "The packaged app failed its self test (exit code $($p.ExitCode))" }
 
@@ -73,28 +73,28 @@ jobs:
         shell: pwsh
         run: |
           choco install innosetup -y --no-progress
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\ShadowLab.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\TechshieldVoicePro.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
       - name: Create the portable ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path dist\ShadowLab -DestinationPath "dist\ShadowLab-${{ steps.ver.outputs.version }}-portable-win64.zip"
+          Compress-Archive -Path dist\TechshieldVoicePro -DestinationPath "dist\TechshieldVoicePro-${{ steps.ver.outputs.version }}-portable-win64.zip"
 
       - name: Save the build files
         uses: actions/upload-artifact@v4
         with:
-          name: ShadowLab-windows
+          name: TechshieldVoicePro-windows
           path: |
-            dist/ShadowLab-Setup-*.exe
-            dist/ShadowLab-*-portable-win64.zip
+            dist/TechshieldVoicePro-Setup-*.exe
+            dist/TechshieldVoicePro-*-portable-win64.zip
 
       - name: Publish a release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: ShadowLab ${{ steps.ver.outputs.version }}
+          name: Techshield Voice Pro ${{ steps.ver.outputs.version }}
           generate_release_notes: true
           files: |
-            dist/ShadowLab-Setup-*.exe
-            dist/ShadowLab-*-portable-win64.zip
+            dist/TechshieldVoicePro-Setup-*.exe
+            dist/TechshieldVoicePro-*-portable-win64.zip

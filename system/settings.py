@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 from pathlib import Path
 
 from system.frozen import bundle_dir, is_frozen, user_data_dir, user_local_dir
@@ -9,13 +10,17 @@ CONFIG_DIR = user_data_dir() if is_frozen() else APP_DIR / "config"
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
 
 
-APP_FOLDER = "ShadowLab"
+APP_FOLDER = "TechshieldVoicePro"
 LEGACY_FOLDER = "LocalVoiceStudio"
 
 
 def _base_drive():
     if os.name == "nt" and Path("D:/").exists():
-        return Path("D:/")
+        try:
+            if shutil.disk_usage("D:/").free >= 5 * 1024**3:
+                return Path("D:/")
+        except Exception:
+            pass
     return None
 
 

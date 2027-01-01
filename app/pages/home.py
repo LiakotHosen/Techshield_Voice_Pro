@@ -80,7 +80,7 @@ class HomePage(QWidget):
         hl.setSpacing(26)
         col = QVBoxLayout()
         col.setSpacing(8)
-        col.addWidget(label("Welcome to ShadowLab", "dim"))
+        col.addWidget(label(f"Welcome to {branding.APP_NAME}", "dim"))
         col.addWidget(label("Studio-quality voiceovers,\nentirely on your computer.", "heroTitle"))
         col.addWidget(label("Paste a script, pick a voice, get audio and perfectly timed subtitles. No cloud, no subscription, your files never leave this machine.", "subtitle", True))
         col.addSpacing(10)

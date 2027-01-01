@@ -26,7 +26,7 @@ class Sidebar(QWidget):
         self.logo = QLabel()
         self.logo.setContentsMargins(20, 0, 0, 0)
         lay.addWidget(self.logo)
-        self.credit = label("DEVELOPED BY SHAHRIAR MUNEM", "credit")
+        self.credit = label("DEVELOPED BY LIAKOT HOSEN", "credit")
         self.credit.setContentsMargins(22, 0, 0, 0)
         lay.addSpacing(6)
         lay.addWidget(self.credit)

@@ -1,7 +1,7 @@
 @echo off
 setlocal enableextensions
 cd /d "%~dp0"
-title ShadowLab - Build EXE
+title Techshield Voice Pro - Build EXE
 if not exist ".venv\Scripts\python.exe" (
   echo Run setup.bat first.
   pause
@@ -11,17 +11,17 @@ echo Installing the packaging tool...
 ".venv\Scripts\python.exe" -m uv pip install --python ".venv\Scripts\python.exe" pyinstaller
 if errorlevel 1 goto fail
 echo.
-echo Building ShadowLab.exe, this takes a few minutes...
-".venv\Scripts\python.exe" -m PyInstaller ShadowLab.spec --noconfirm
+echo Building TechshieldVoicePro.exe, this takes a few minutes...
+".venv\Scripts\python.exe" -m PyInstaller TechshieldVoicePro.spec --noconfirm
 if errorlevel 1 goto fail
 echo.
 echo Testing the packaged app...
 set "QT_QPA_PLATFORM=offscreen"
 set "LVS_NO_AUDIO=1"
-"dist\ShadowLab\ShadowLab.exe" --selftest
+"dist\TechshieldVoicePro\TechshieldVoicePro.exe" --selftest
 echo.
-echo Done. Your app is in dist\ShadowLab\ShadowLab.exe
-echo The self-test result is saved in %TEMP%\shadowlab_selftest.log
+echo Done. Your app is in dist\TechshieldVoicePro\TechshieldVoicePro.exe
+echo The self-test result is saved in %TEMP%\techshield_voice_pro_selftest.log
 pause
 exit /b 0
 :fail

@@ -16,7 +16,7 @@ class Notifier(QObject):
             self.tray = QSystemTrayIcon(QIcon(str(branding.ICON)), window)
             self.tray.setToolTip(branding.APP_NAME)
             menu = QMenu()
-            menu.addAction("Show ShadowLab", self.clicked.emit)
+            menu.addAction(f"Show {branding.APP_NAME}", self.clicked.emit)
             menu.addAction("Quit", QApplication.quit)
             self.tray.setContextMenu(menu)
             self.tray.messageClicked.connect(self.clicked.emit)

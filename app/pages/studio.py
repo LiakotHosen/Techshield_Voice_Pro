@@ -663,7 +663,7 @@ class StudioPage(QWidget):
         if not name:
             return
         try:
-            snapshot = Path(tempfile.gettempdir()) / "shadowlab_designed_voice.wav"
+            snapshot = Path(tempfile.gettempdir()) / "techshield_voice_pro_designed_voice.wav"
             import shutil
 
             shutil.copy2(self._test_path, snapshot)
@@ -730,7 +730,7 @@ class StudioPage(QWidget):
         paras = split_paragraphs(self.editor.toPlainText())
         if paras:
             text = normalize(paras[0], self.lang(), load_lexicon(self.lexicon_path()), self.normalize.isChecked()).spoken_text[:180]
-        out = Path(tempfile.gettempdir()) / "shadowlab_voice_test.wav"
+        out = Path(tempfile.gettempdir()) / "techshield_voice_pro_voice_test.wav"
         self._test_path = str(out)
         self._test_text = text
         params = {k: w.value() for k, w in self.param_widgets.items()}

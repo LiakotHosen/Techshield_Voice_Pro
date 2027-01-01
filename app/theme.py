@@ -236,7 +236,7 @@ def _derived():
 
 def _write_assets():
     t = theme()
-    folder = Path(tempfile.gettempdir()) / "shadowlab_ui" / _current["name"]
+    folder = Path(tempfile.gettempdir()) / "techshield_voice_pro_ui" / _current["name"]
     folder.mkdir(parents=True, exist_ok=True)
     muted = t["MUTED"]
     svgs = {

@@ -21,7 +21,17 @@ def make_env(settings, model):
     py.parent.mkdir(parents=True, exist_ok=True)
     if py.exists() or py.is_symlink():
         py.unlink()
-    os.symlink(sys.executable, py)
+    try:
+        os.symlink(sys.executable, py)
+    except OSError:
+        shutil.copy2(sys.executable, py)
+        venv_root = Path(sys.executable).parent.parent
+        cfg = venv_root / "pyvenv.cfg"
+        if cfg.exists():
+            shutil.copy2(cfg, py.parent.parent / "pyvenv.cfg")
+        sp = py.parent.parent / "Lib" / "site-packages"
+        sp.mkdir(parents=True, exist_ok=True)
+        (sp / "host_venv.pth").write_text(str(venv_root / "Lib" / "site-packages") + "\n", encoding="utf-8")
     d = status.model_dir(settings, model)
     d.mkdir(parents=True, exist_ok=True)
     (d / "install.json").write_text('{"repo":"x","complete":true,"files":{}}')

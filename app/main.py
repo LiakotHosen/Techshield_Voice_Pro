@@ -41,7 +41,7 @@ def selftest():
     check("bundle folder", lambda: str(frozen.bundle_dir()))
     app = QApplication([])
     settings = Settings()
-    settings.data["data_root"] = tempfile.mkdtemp(prefix="shadowlab_selftest_")
+    settings.data["data_root"] = tempfile.mkdtemp(prefix="techshield_voice_pro_selftest_")
     settings.ensure_dirs()
     settings.save = lambda: None
     check("theme", lambda: apply_theme(app, "shadow_violet") or "applied")
@@ -100,7 +100,7 @@ def selftest():
 
     check("main window", window)
     report = "\n".join(lines)
-    out = Path(tempfile.gettempdir()) / "shadowlab_selftest.log"
+    out = Path(tempfile.gettempdir()) / "techshield_voice_pro_selftest.log"
     out.write_text(report + "\n", encoding="utf-8")
     if sys.stdout is not None:
         print(report)
@@ -128,7 +128,7 @@ def main():
         try:
             import ctypes
 
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("ShadowLab.VoiceoverStudio")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("TechshieldVoicePro.VoiceoverStudio")
         except Exception:
             pass
     app = QApplication(sys.argv)

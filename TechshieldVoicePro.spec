@@ -23,7 +23,7 @@ hiddenimports += ["PySide6.QtMultimedia", "PySide6.QtSvg", "pynvml", "psutil", "
 icon_path = root / "assets" / "icon.ico"
 
 a = Analysis(
-    [str(root / "shadowlab.py")],
+    [str(root / "techshield_voice_pro.py")],
     pathex=[str(root)],
     binaries=binaries,
     datas=datas,
@@ -39,7 +39,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="ShadowLab",
+    name="TechshieldVoicePro",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -53,5 +53,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name="ShadowLab",
+    name="TechshieldVoicePro",
 )

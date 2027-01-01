@@ -15,12 +15,12 @@ def bundle_dir():
 
 def user_data_dir():
     base = os.environ.get("APPDATA") or os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "ShadowLab"
+    return Path(base) / "TechshieldVoicePro"
 
 
 def user_local_dir():
     base = os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
-    return Path(base) / "ShadowLab"
+    return Path(base) / "TechshieldVoicePro"
 
 
 def bundled_uv():
